@@ -94,6 +94,13 @@
   T.texto = function (s, e) {
     if (s.kicker) e.appendChild(rv(el('div', 'kicker', tx(s.kicker))));
     e.appendChild(rv(el('h2', '', linhas(s.titulo).map(tx).join('<br>'))));
+    if (s.desenho) {                       // texto + bullets à esquerda, desenho à direita
+      var cd = el('div', 'cols cdes'); cd.style.marginTop = '44px';
+      var esq = el('div', 'esq'); if (s.texto) esq.appendChild(rv(el('p', 'lead', tx(s.texto)))); if (s.itens) esq.appendChild(lista(s.itens));
+      var fg = rv(el('figure', 'desenho')); fg.style.margin = '0'; if (s.desenho_texto) fg.appendChild(el('div', 'des-tit', linhas(s.desenho_texto).map(tx).join('<br>'))); var im = el('img'); im.src = s.desenho; im.alt = ''; fg.appendChild(im);
+      if (s.legenda) fg.appendChild(el('figcaption', '', tx(s.legenda)));
+      cd.appendChild(esq); cd.appendChild(fg); e.appendChild(cd); return;
+    }
     if (s.texto && s.itens) {
       var c = el('div', 'cols'); c.style.marginTop = '50px';
       c.appendChild(rv(el('p', 'lead', tx(s.texto)))); c.appendChild(lista(s.itens)); e.appendChild(c);
@@ -180,13 +187,58 @@
     e.appendChild(g);
     if (s.fonte) e.appendChild(rv(el('div', 'fonte', tx(s.fonte))));
   };
+  T.grafico = function (s, e) {           // gráfico de linha 1 máquina x 2 máquinas + chips + destaque (01/dez)
+    if (s.kicker) e.appendChild(rv(el('div', 'kicker', tx(s.kicker))));
+    var ghead = el('div', 'ghead'); if (s.titulo) ghead.appendChild(rv(el('h2', '', linhas(s.titulo).map(tx).join('<br>')))); e.appendChild(ghead);
+    var gr = el('div', 'graf');
+    (s.grupos || []).forEach(function (g) {          // gráfico de linha crescente: 0 -> 1 máquina -> 2 máquinas
+      var uno = (s.grupos || []).length === 1, bx = rv(el('div', 'gg')), W = uno ? 1480 : 760, H = uno ? 360 : 290, L = 70, B = 44, T = uno ? 40 : 70, R = uno ? 60 : 90;
+      var mx = Math.max.apply(null, g.barras.map(function (b) { return b.v; }));
+      var X = function (k) { return L + (W - L - R) * k / g.barras.length; }, Y = function (v) { return H - B - (H - B - T) * v / mx; };
+      var pts = [[X(0), Y(0)]].concat(g.barras.map(function (b, k) { return [X(k + 1), Y(b.v)]; }));
+      var sv = '<svg class="lc" viewBox="0 0 ' + W + ' ' + H + '">';
+      sv += '<defs><radialGradient id="fogo" cx="50%" cy="75%" r="70%"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FF8A1E"/><stop offset="1" stop-color="#E8341C"/></radialGradient></defs>';
+      sv += '<line class="ax" x1="' + L + '" y1="' + (H - B) + '" x2="' + (W - R + 20) + '" y2="' + (H - B) + '"/><line class="ax" x1="' + L + '" y1="' + (H - B) + '" x2="' + L + '" y2="' + (T - 24) + '"/>';
+      sv += '<text class="tk" x="' + X(0) + '" y="' + (H - 12) + '" text-anchor="middle">0</text>';
+      if (g.eixo_y) sv += '<text class="yu" x="' + (L + 14) + '" y="' + (T - 10) + '">' + esc(g.eixo_y) + '</text>';
+      g.barras.forEach(function (b, k) {
+        var x = X(k + 1), y = Y(b.v);
+        sv += '<line class="gd gd' + k + '" x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (H - B) + '"/><line class="gd gd' + k + '" x1="' + L + '" y1="' + y + '" x2="' + x + '" y2="' + y + '"/>';
+        sv += '<text class="tk" x="' + x + '" y="' + (H - 12) + '" text-anchor="' + (k === g.barras.length - 1 ? 'end' : 'middle') + '">' + esc(b.r) + '</text>';
+        sv += '<text class="tk ty" x="' + (L - 12) + '" y="' + (y + 6) + '" text-anchor="end">' + esc(String(b.v)) + '</text>';
+      });
+      var d1 = Math.hypot(pts[1][0] - pts[0][0], pts[1][1] - pts[0][1]), d2 = Math.hypot(pts[2] ? pts[2][0] - pts[1][0] : 0, pts[2] ? pts[2][1] - pts[1][1] : 0);
+      sv += '<path class="ln" style="--f:' + (d1 / (d1 + d2)).toFixed(3) + '" pathLength="1" d="M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L') + '"/>';
+      g.barras.forEach(function (b, k) {
+        var x = X(k + 1), y = Y(b.v), ult = k === g.barras.length - 1;
+        if (ult && g.fogo) sv += '<g transform="translate(' + x + ' ' + (y - 9) + ')"><g class="fogo"><path class="f1" d="M0 4 C-15 3 -21 -9 -15 -22 L-11 -15 L-11 -33 L-4 -24 L1 -48 L6 -27 L12 -38 L13 -21 C21 -10 15 3 0 4 Z"><animate attributeName="d" dur="0.5s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1;.45 0 .55 1;.45 0 .55 1" keyTimes="0;.25;.5;.75;1" values="M0 4 C-15 3 -21 -9 -15 -22 L-11 -15 L-11 -33 L-4 -24 L1 -48 L6 -27 L12 -38 L13 -21 C21 -10 15 3 0 4 Z;M0 4 C-16 3 -20 -10 -13 -24 L-9 -16 L-14 -37 L-3 -25 L-3 -53 L7 -28 L16 -41 L14 -20 C22 -9 15 3 0 4 Z;M0 4 C-14 3 -22 -8 -17 -20 L-11 -14 L-7 -30 L-5 -23 L4 -44 L5 -26 L9 -34 L12 -22 C20 -11 16 3 0 4 Z;M0 4 C-15 3 -21 -9 -14 -23 L-10 -15 L-12 -34 L-4 -24 L-1 -50 L6 -27 L13 -37 L13 -21 C21 -10 15 3 0 4 Z;M0 4 C-15 3 -21 -9 -15 -22 L-11 -15 L-11 -33 L-4 -24 L1 -48 L6 -27 L12 -38 L13 -21 C21 -10 15 3 0 4 Z"/></path><path class="fa fa1" d="M0 0 C3 -4 3 -8 0 -12 C-3 -8 -3 -4 0 0 Z"/><path class="fa fa2" d="M0 0 C2.5 -3 2.5 -7 0 -10 C-2.5 -7 -2.5 -3 0 0 Z"/><path class="fa fa3" d="M0 0 C2 -3 2 -6 0 -8 C-2 -6 -2 -3 0 0 Z"/></g></g>';
+        sv += '<circle class="pt pt' + k + (k ? ' r' : '') + '" cx="' + x + '" cy="' + y + '" r="11"/>';
+        var lab = b.txt || String(b.v);
+        var lx = k ? x - 40 : x - 22, ly = k ? y - 62 : y - 54, an = ' text-anchor="end"';
+        if (uno && ult) { var pico = el('div', 'gpico', '<b>' + esc(lab) + '</b>' + (b.sub ? '<span>' + esc(b.sub) + '</span>' : '')); ghead.appendChild(pico); return; }
+        sv += '<text class="vl vl' + k + (k ? ' r' : '') + '" x="' + lx + '" y="' + ly + '"' + an + '>' + esc(lab) + '</text>';
+        if (b.sub) sv += '<text class="vs vl' + k + '" x="' + lx + '" y="' + (ly + 30) + '"' + an + '>' + esc(b.sub) + '</text>';
+      });
+      if (!uno) bx.appendChild(el('div', 'gr', tx(g.rotulo))); else bx.classList.add('uno');
+      var hold = el('div', 'lcw'); hold.innerHTML = sv + '</svg>'; bx.appendChild(hold);
+      if (false) {
+        var side = el('div', 'gside');
+        g.barras.forEach(function (b, k) { side.appendChild(el('div', 'gstat' + (k ? ' r' : ''), '<span class="gsr">' + esc(b.r) + '</span><b>' + tx(b.txt) + '</b>' + (b.sub ? '<span class="gss">' + tx(b.sub) + '</span>' : ''))); });
+        bx.classList.add('uno'); bx.appendChild(side);
+      }
+      gr.appendChild(bx);
+    });
+    e.appendChild(gr);
+    if (s.chips) { var ch = rv(el('div', 'gchips')); s.chips.forEach(function (c) { ch.appendChild(el('div', 'gchip', '<span>' + tx(c) + '</span>')); }); e.appendChild(ch); }
+    if (s.destaque) e.appendChild(rv(el('div', 'gdest', '<span>' + tx(s.destaque) + '</span>' + (s.destaque_sub ? '<small>' + tx(s.destaque_sub) + '</small>' : ''))));
+  };
   T.numeros = function (s, e) {
     if (s.kicker) e.appendChild(rv(el('div', 'kicker', tx(s.kicker))));
     if (s.titulo) e.appendChild(rv(el('h2', '', linhas(s.titulo).map(tx).join('<br>'))));
     var ns = s.numeros || [], g = el('div', 'nums'); g.style.gridTemplateColumns = 'repeat(' + Math.max(ns.length, 1) + ', 1fr)';
     ns.forEach(function (n) {
       var d = rv(el('div'));
-      d.innerHTML = '<div class="v">' + esc(n.v).replace(/([A-Za-zÀ-ÿ]{2,})/g, '<small class="vt">$1</small>').replace(/([%+×]|US\$|R\$)/g, '<i>$1</i>') + '</div><div class="l">' + tx(n.l) + '</div>';
+      d.innerHTML = '<div class="v">' + esc(n.v).replace(/((?:\/\s?)?[A-Za-zÀ-ÿ]{2,})/g, function (m) { return '<small class="vt' + (m.charAt(0) === '/' ? ' sup' : '') + '">' + m + '</small>'; }).replace(/([%+×]|US\$|R\$)/g, '<i>$1</i>') + '</div><div class="l">' + tx(n.l) + '</div>';
       g.appendChild(d);
     });
     e.appendChild(g);
@@ -208,6 +260,7 @@
   T.processo = function (s, e) {
     if (s.kicker) e.appendChild(rv(el('div', 'kicker', tx(s.kicker))));
     if (s.titulo) e.appendChild(rv(el('h2', '', linhas(s.titulo).map(tx).join('<br>'))));
+    if (s.titulo_cards) e.appendChild(rv(el('div', 'tit-cards', tx(s.titulo_cards))));
     var et = s.etapas || [], g = el('div', 'etapas'); g.style.gridTemplateColumns = 'repeat(' + Math.max(et.length, 1) + ', 1fr)';
     et.forEach(function (x, i) {
       var d = rv(el('div'));

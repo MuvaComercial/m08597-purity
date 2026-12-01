@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -9 916 489" font-family="Source Code Pro, monospace">
+<defs><pattern id="fur" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#8A8680"/></pattern></defs>
+<line x1="0" y1="420" x2="820" y2="420" stroke="#8A8680" stroke-width="2"/>
+<rect x="0" y="205.5" width="310.5" height="202.5" rx="8" fill="none" stroke="#F4F1EC" stroke-width="3"/>
+<rect x="9" y="214.5" width="292.5" height="184.5" fill="#2A2827" opacity=".5" stroke="#8A8680" stroke-width="1"/>
+<path d="M-14 420 L324.5 420 L314.5 408 L-4 408 Z" fill="#0A0A0A" stroke="#F4F1EC" stroke-width="3"/>
+<text x="155.2" y="314.8" text-anchor="middle" font-size="22" fill="#8A8680" letter-spacing="4">NOTEBOOK 15″</text>
+<rect x="400.5" y="374.6" width="135.0" height="45.5" rx="5" fill="url(#fur)" stroke="#E8341C" stroke-width="3.5"/>
+<circle cx="523.5" cy="397.3" r="3.5" fill="#E8341C"/>
+<line x1="400.5" y1="440.0" x2="535.5" y2="440.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="400.5" y1="434.0" x2="400.5" y2="446.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="535.5" y1="434.0" x2="535.5" y2="446.0" stroke="#E8341C" stroke-width="1.5"/>
+<text x="468.0" y="466.0" text-anchor="middle" font-size="20" font-weight="700" fill="#F4F1EC">15 cm</text>
+<line x1="551.5" y1="374.6" x2="551.5" y2="420.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="557.5" y1="374.6" x2="545.5" y2="374.6" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="557.5" y1="420.0" x2="545.5" y2="420.0" stroke="#E8341C" stroke-width="1.5"/>
+<text x="561.5" y="404.3" text-anchor="start" font-size="20" font-weight="700" fill="#F4F1EC">5,05 cm</text>
+<text x="468.0" y="358.6" text-anchor="middle" font-size="18" font-weight="700" fill="#E8341C" letter-spacing="3">PGX · 1,2 kg</text>
+</svg>

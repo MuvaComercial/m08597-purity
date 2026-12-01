@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -9 842 399" font-family="Source Code Pro, monospace">
+<defs><pattern id="fur" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#8A8680"/></pattern></defs>
+<line x1="0" y1="330" x2="760" y2="330" stroke="#8A8680" stroke-width="2"/>
+<path d="M20 244.5 L96.5 244.5 L92.5 326 Q90.5 330 84.5 330 L32 330 Q26 330 24 326 Z" fill="none" stroke="#F4F1EC" stroke-width="3"/>
+<path d="M94.5 262.5 C126.5 262.5 126.5 306.5 92.5 306.5" fill="none" stroke="#F4F1EC" stroke-width="3"/>
+<text x="58.2" y="360" text-anchor="middle" font-size="16" fill="#8A8680" letter-spacing="3">CANECA</text>
+<rect x="176.5" y="190.5" width="67.5" height="139.5" rx="10" fill="none" stroke="#F4F1EC" stroke-width="3"/>
+<rect x="181.5" y="198.5" width="57.5" height="123.5" rx="5" fill="#2A2827" opacity=".5"/>
+<text x="210.2" y="360" text-anchor="middle" font-size="16" fill="#8A8680" letter-spacing="3">CELULAR</text>
+<rect x="324.0" y="284.6" width="135.0" height="45.5" rx="5" fill="url(#fur)" stroke="#E8341C" stroke-width="3.5"/>
+<circle cx="447.0" cy="307.3" r="3.5" fill="#E8341C"/>
+<line x1="324.0" y1="350.0" x2="459.0" y2="350.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="324.0" y1="344.0" x2="324.0" y2="356.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="459.0" y1="344.0" x2="459.0" y2="356.0" stroke="#E8341C" stroke-width="1.5"/>
+<text x="391.5" y="376.0" text-anchor="middle" font-size="20" font-weight="700" fill="#F4F1EC">15 cm</text>
+<line x1="475.0" y1="284.6" x2="475.0" y2="330.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="481.0" y1="284.6" x2="469.0" y2="284.6" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="481.0" y1="330.0" x2="469.0" y2="330.0" stroke="#E8341C" stroke-width="1.5"/>
+<text x="485.0" y="314.3" text-anchor="start" font-size="20" font-weight="700" fill="#F4F1EC">5,05 cm</text>
+<text x="391.5" y="268.6" text-anchor="middle" font-size="18" font-weight="700" fill="#E8341C" letter-spacing="3">PGX · 1,2 kg</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -9 1042 539" font-family="Source Code Pro, monospace">
+<defs><pattern id="fur" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#8A8680"/></pattern></defs>
+<line x1="0" y1="470" x2="960" y2="470" stroke="#8A8680" stroke-width="2"/>
+<rect x="0" y="28.8" width="552.6" height="331.2" rx="6" fill="none" stroke="#F4F1EC" stroke-width="3"/>
+<rect x="10" y="38.8" width="532.6" height="303.2" fill="#2A2827" opacity=".5" stroke="#8A8680" stroke-width="1"/>
+<path d="M254.3 360.0 L246.3 450 L306.3 450 L298.3 360.0 Z" fill="none" stroke="#F4F1EC" stroke-width="3"/>
+<rect x="177.3" y="450" width="198" height="20" rx="4" fill="none" stroke="#F4F1EC" stroke-width="3"/>
+<text x="276.3" y="202.4" text-anchor="middle" font-size="24" fill="#8A8680" letter-spacing="4">MONITOR 27″</text>
+<rect x="612.6" y="424.6" width="135.0" height="45.5" rx="5" fill="url(#fur)" stroke="#E8341C" stroke-width="3.5"/>
+<circle cx="735.6" cy="447.3" r="3.5" fill="#E8341C"/>
+<line x1="612.6" y1="490.0" x2="747.6" y2="490.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="612.6" y1="484.0" x2="612.6" y2="496.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="747.6" y1="484.0" x2="747.6" y2="496.0" stroke="#E8341C" stroke-width="1.5"/>
+<text x="680.1" y="516.0" text-anchor="middle" font-size="20" font-weight="700" fill="#F4F1EC">15 cm</text>
+<line x1="763.6" y1="424.6" x2="763.6" y2="470.0" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="769.6" y1="424.6" x2="757.6" y2="424.6" stroke="#E8341C" stroke-width="1.5"/>
+<line x1="769.6" y1="470.0" x2="757.6" y2="470.0" stroke="#E8341C" stroke-width="1.5"/>
+<text x="773.6" y="454.3" text-anchor="start" font-size="20" font-weight="700" fill="#F4F1EC">5,05 cm</text>
+<text x="680.1" y="408.6" text-anchor="middle" font-size="18" font-weight="700" fill="#E8341C" letter-spacing="3">PGX · 1,2 kg</text>
+</svg>
