@@ -332,7 +332,7 @@
     (s.opcoes || []).forEach(function (o, i) {
       var c = rv(el('div', 'p-op' + (i === 0 ? ' a' : '')));
       c.appendChild(el('div', 'r', tx(o.rotulo || '')));
-      (o.linhas || []).forEach(function (l) { c.appendChild(el('div', 'ln' + (l.total ? ' tot' : ''), '<span>' + tx(l.r) + '</span><b>' + tx(l.v) + '</b>')); });
+      (o.linhas || []).forEach(function (l) { c.appendChild(el('div', 'ln' + (l.total ? ' tot' : ''), '<span>' + tx(l.r) + '</span><b>' + tx(l.v).replace(/ \/ (.+)$/, ' <small>/ $1</small>') + '</b>')); });
       dir.appendChild(c);
     });
     (s.blocos || []).forEach(function (b) { var d = rv(el('div', 'p-bloco')); d.innerHTML = '<div class="r">' + tx(b.r) + '</div>' + b.v.map(function (x) { return '<div><i>//</i> ' + tx(x) + '</div>'; }).join(''); dir.appendChild(d); });
@@ -340,6 +340,26 @@
     e.appendChild(g);
     if (s.rodape) e.appendChild(rv(el('div', 'p-rod', tx(s.rodape))));
   };
+
+  /* tarja com número grande que conta de "de" até "ate" ao entrar na lâmina (01/dez): tarja_conta: [100, 0] */
+  function tarjaConta(s, e) {
+    var de = s.tarja_conta[0], ate = s.tarja_conta[1];
+    var tj = el('div', 'tarja conta', '<span class="tq">' + ate + '</span><span class="tt">' + tx(s.tarja) + '</span>'), sp = tj.querySelector('.tq');
+    aoEntrar(e, function () {
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) { sp.textContent = String(ate); return; }
+      var vez = (sp._vez = (sp._vez || 0) + 1), t0 = null, dur = 1600;
+      sp.textContent = String(de); tj.classList.remove('fim');
+      function f(t) {
+        if (sp._vez !== vez) return;
+        if (t0 == null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur); k = 1 - Math.pow(1 - k, 3);
+        sp.textContent = String(Math.round(de + (ate - de) * k));
+        if (k < 1) requestAnimationFrame(f); else tj.classList.add('fim');
+      }
+      setTimeout(function () { if (sp._vez === vez) requestAnimationFrame(f); }, 500);
+    });
+    return tj;
+  }
 
   /* ---------- montar ---------- */
   document.title = D.titulo || 'Apresentação';
@@ -354,7 +374,7 @@
     if (s.classe) String(s.classe).split(' ').forEach(function (c) { if (c) e.classList.add(c); });
     if (s.semtopo || tipo === 'capa' || tipo === 'midia' || tipo === 'fim') e.classList.add('semtopo');
     e.appendChild(topo(s));
-    try { T[tipo](s, e); if (s.tarja) { var tj = el('div', 'tarja', tx(s.tarja)), hh = e.querySelector('h1, h2, h3'); if (hh) hh.insertAdjacentElement('afterend', tj); else e.appendChild(tj); } if (s.tarja_fim) e.appendChild(rv(el('div', 'tarja grande', tx(s.tarja_fim)))); if (s.nota_rodape) e.appendChild(rv(el('div', 'nota-rodape', tx(s.nota_rodape)))); } catch (x) { e.appendChild(el('div', 'vazio', 'erro na lâmina ' + (i + 1) + ': ' + esc(x.message))); }
+    try { T[tipo](s, e); if (s.tarja) { var tj = s.tarja_conta ? tarjaConta(s, e) : el('div', 'tarja', tx(s.tarja)), hh = e.querySelector('h1, h2, h3'); if (hh) hh.insertAdjacentElement('afterend', tj); else e.appendChild(tj); } if (s.tarja_fim) e.appendChild(rv(el('div', 'tarja grande', tx(s.tarja_fim)))); if (s.nota_rodape) e.appendChild(rv(el('div', 'nota-rodape', tx(s.nota_rodape)))); } catch (x) { e.appendChild(el('div', 'vazio', 'erro na lâmina ' + (i + 1) + ': ' + esc(x.message))); }
     e.dataset.n = i;
     caixa.appendChild(e); els.push(e);
   });
